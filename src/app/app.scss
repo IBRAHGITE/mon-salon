@@ -1,0 +1,27 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  box-shadow: 0 1px 8px rgb(0 0 0 / 8%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mat-sys-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.active { background: var(--mat-sys-primary-container); }
+
+@media (max-width: 575px) {
+  nav a { padding: 0 8px; font-size: 0.8rem; }
+}
+
+@media (max-width: 575px) {
+  .topbar { padding: 0 8px; }
+  nav a mat-icon { display: none; }
+}
