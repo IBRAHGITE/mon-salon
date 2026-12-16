@@ -1,0 +1,51 @@
+<section class="hero">
+  <div class="container">
+    <h1>Réservez votre créneau</h1>
+    <p>Choisissez un horaire disponible, c'est confirmé en quelques secondes.</p>
+  </div>
+</section>
+
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <mat-slide-toggle [checked]="onlyAvailable()" (change)="onlyAvailable.set($event.checked)">
+      Disponibles uniquement
+    </mat-slide-toggle>
+    <button matButton="outlined" type="button" (click)="load()" [disabled]="loading()">
+      <mat-icon>refresh</mat-icon>
+      Actualiser
+    </button>
+  </div>
+
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  @for (day of days(); track day.date) {
+    <section class="day">
+      <header class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <mat-icon>calendar_today</mat-icon>
+        <h2>{{ day.date | date: 'EEEE d MMMM y' }}</h2>
+        <span class="count ms-auto">{{ day.free }} libre(s)</span>
+      </header>
+
+      <div class="row g-3">
+        @for (slot of day.slots; track slot.id) {
+          <div class="col-6 col-md-4 col-lg-3">
+            <button type="button" class="slot" [disabled]="!slot.available || loading()" (click)="book(slot)">
+              <mat-icon>{{ slot.available ? 'schedule' : 'event_busy' }}</mat-icon>
+              <span class="time">{{ slot.time }}</span>
+              <span class="state">{{ slot.available ? 'Disponible' : 'Réservé' }}</span>
+            </button>
+          </div>
+        }
+      </div>
+    </section>
+  } @empty {
+    @if (!loading()) {
+      <div class="empty">
+        <mat-icon>{{ failed() ? 'cloud_off' : 'event_busy' }}</mat-icon>
+        <p>{{ failed() ? 'Impossible de charger les créneaux.' : 'Aucun créneau à afficher.' }}</p>
+      </div>
+    }
+  }
+</div>

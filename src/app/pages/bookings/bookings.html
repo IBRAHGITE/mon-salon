@@ -1,0 +1,42 @@
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <h1>Mes réservations</h1>
+      @if (email()) {
+        <p class="m-0 text-break">{{ email() }}</p>
+      }
+    </div>
+    <button matButton="filled" type="button" (click)="search()" [disabled]="loading()">
+      <mat-icon>search</mat-icon>
+      {{ email() ? "Changer d'e-mail" : 'Rechercher' }}
+    </button>
+  </div>
+
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  <div class="row g-3">
+    @for (booking of bookings(); track booking.id) {
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="booking">
+          <div class="badge-date">
+            <strong>{{ booking.slot.date | date: 'd' }}</strong>
+            <span>{{ booking.slot.date | date: 'MMM' }}</span>
+          </div>
+          <div class="min-w-0">
+            <div class="line"><mat-icon>schedule</mat-icon> {{ booking.slot.time | slice: 0 : 5 }}</div>
+            <div class="line"><mat-icon>person</mat-icon> {{ booking.name }}</div>
+          </div>
+        </article>
+      </div>
+    } @empty {
+      @if (!loading()) {
+        <div class="empty">
+          <mat-icon>{{ email() ? 'event_busy' : 'manage_search' }}</mat-icon>
+          <p>{{ email() ? 'Aucune réservation à afficher.' : 'Saisissez votre e-mail pour voir vos réservations.' }}</p>
+        </div>
+      }
+    }
+  </div>
+</div>

@@ -50,7 +50,6 @@ export class BookingDialog {
         },
         error: (err) => {
           this.toast.error(err.error.message || 'Une erreur s\'est produite');
-          // Créneau pris entre-temps : on ferme et on rafraîchit la liste.
           const taken = err.status === 409 || !!err.error?.errors?.slot_id;
           if (taken) this.ref.close(true);
         },
