@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>Réserver ce créneau</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <mat-dialog-content>
+    <div class="summary">
+      <mat-icon>event</mat-icon>
+      <span>{{ slot.date | date: 'EEEE d MMMM' }} à {{ slot.time }}</span>
+    </div>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Nom complet</mat-label>
+      <mat-icon matPrefix>person</mat-icon>
+      <input matInput formControlName="name" autocomplete="name" />
+      <mat-error>Le nom est obligatoire.</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Adresse e-mail</mat-label>
+      <mat-icon matPrefix>mail</mat-icon>
+      <input matInput type="email" formControlName="email" autocomplete="email" />
+      <mat-error>Saisissez une adresse e-mail valide.</mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close [disabled]="saving()">Annuler</button>
+    <button matButton="filled" type="submit" [disabled]="saving()">
+      @if (saving()) {
+        <mat-spinner diameter="18" />
+      } @else {
+        <mat-icon>check</mat-icon>
+      }
+      Confirmer
+    </button>
+  </mat-dialog-actions>
+</form>

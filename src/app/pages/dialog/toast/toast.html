@@ -1,0 +1,11 @@
+<div #container class="toasts" popover="manual" aria-live="polite">
+  @for (toast of service.toasts(); track toast.id) {
+    <div class="toast-item" [class]="toast.type" [attr.role]="toast.type === 'error' ? 'alert' : 'status'">
+      <mat-icon class="type-icon">{{ icons[toast.type] }}</mat-icon>
+      <span class="message">{{ toast.message }}</span>
+      <button matIconButton type="button" aria-label="Fermer" (click)="service.dismiss(toast.id)">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  }
+</div>

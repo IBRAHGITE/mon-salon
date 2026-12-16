@@ -1,0 +1,35 @@
+.toasts {
+  position: fixed;
+  inset: 16px 16px auto auto;
+  width: min(380px, calc(100vw - 32px));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.toast-item {
+  --accent: #1565c0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 8px 8px 8px 16px;
+  background: #fff;
+  border-left: 5px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+  animation: slide-in 0.25s ease-out;
+
+  &.success { --accent: #2e7d32; }
+  &.error { --accent: #c62828; }
+  &.warning { --accent: #ef6c00; }
+}
+
+.type-icon { color: var(--accent); flex-shrink: 0; }
+.message { flex: 1; line-height: 1.4; }
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+}

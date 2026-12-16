@@ -1,0 +1,17 @@
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+  font-weight: 500;
+}
+
+mat-icon[matPrefix] { margin: 0 8px 0 12px; }
+mat-spinner { display: inline-block; margin-right: 8px; }
+
+.summary span::first-letter { text-transform: uppercase; }
+.summary span { display: inline-block; }
