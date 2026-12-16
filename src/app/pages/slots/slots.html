@@ -31,7 +31,8 @@
       <div class="row g-3">
         @for (slot of day.slots; track slot.id) {
           <div class="col-6 col-md-4 col-lg-3">
-            <button type="button" class="slot" [disabled]="!slot.available || loading()" (click)="book(slot)">
+            <!-- <button type="button" class="slot" [disabled]="!slot.available || loading()" (click)="book(slot)">-->
+              <button type="button" class="slot"  (click)="book(slot)">
               <mat-icon>{{ slot.available ? 'schedule' : 'event_busy' }}</mat-icon>
               <span class="time">{{ slot.time }}</span>
               <span class="state">{{ slot.available ? 'Disponible' : 'Réservé' }}</span>
